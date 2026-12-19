@@ -28,25 +28,22 @@ def unidades_categoria(dic_herramientas, dic_bodega, categoria):
    print(f"El total de unidades disponibles es: {total_categoria}")
 
 def busqueda_precio(dic_herramientas, dic_bodega, p_min, p_max):
-    codigo = list(dic_bodega)
-    for i in range(len(codigo)):
-        cod = codigo[i]
-        if dic_bodega[cod][1] >= p_min and dic_bodega[cod][1] <= p_max:
+    lista = []
+    busqueda = list(dic_bodega)
+    for i in range(len(busqueda)):
+        codigo = busqueda[i]
+        if p_min <= dic_bodega[busqueda][0] <= p_max and dic_herramientas[busqueda][i] != 0:
             
 
-           
 
             
-
+def buscar_codigo(dic_herramientas):
+    buscar = input("Ingrese código a buscar: ")
 
     
 
 
-                
-
-
-         
-         
+           
 
             
 
