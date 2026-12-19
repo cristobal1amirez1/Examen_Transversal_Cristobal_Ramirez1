@@ -29,10 +29,18 @@ def unidades_categoria(dic_herramientas, dic_bodega, categoria):
 
 def busqueda_precio(dic_herramientas, dic_bodega, p_min, p_max):
     lista = []
-    busqueda = list(dic_bodega)
-    for i in range(len(busqueda)):
-        codigo = busqueda[i]
-        if p_min <= dic_bodega[busqueda][0] <= p_max and dic_herramientas[busqueda][i] != 0:
+    claves = list(dic_bodega)
+    for i in range(len(claves)):
+        cod = claves[i]
+        if p_min <= dic_bodega[cod][0] <= p_max and dic_bodega[cod][1] != 0:
+            lista.append(dic_herramientas[cod][0] + "--" + cod)
+        
+    if len(lista) == 0:
+        print("No hay herramientas en ese rango de precios. ")
+    else:
+        lista.sort()
+        for i in range(len(lista)):
+            print(lista[i])
             
 
 
@@ -75,7 +83,7 @@ while opc != 6:
             p_max = int(input("Ingrese precio máximo: "))
         except ValueError:
             print("Error: debe ingresar un número entero como valor. ")
-        #busqueda_precio(dic_herramientas, dic_bodega, p_min, p_max)
+        busqueda_precio(dic_herramientas, dic_bodega, p_min, p_max)
     
     elif opc == 6:
         print("Programa finalizado. ")
